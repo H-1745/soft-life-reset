@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Soft Life Reset — 30-Day Guided Planner</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  :root{
+    --bg: #EEF0E7;
+    --bg-soft: #E4E8DB;
+    --surface: #FBFBF7;
+    --surface-2: #F3F1E9;
+    --ink: #2A3226;
+    --ink-soft: #5C6555;
+    --line: #D4D8C8;
+    --accent: #8C6F8A;
+    --accent-ink: #FBFBF7;
+    --accent-soft: #EADFE8;
+    --gold: #AE9A5C;
+    --shadow: rgba(42, 50, 38, 0.14);
+  }
+  html[data-theme="dark"]{
+    --bg: #1B211B;
+    --bg-soft: #212821;
+    --surface: #232B23;
+    --surface-2: #1F251E;
+    --ink: #ECEBE2;
+    --ink-soft: #AFB6A6;
+    --line: #38412F;
+    --accent: #CBA9C7;
+    --accent-ink: #1B211B;
+    --accent-soft: #322938;
+    --gold: #D3C085;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, "Segoe UI", system-ui, -apple-system, sans-serif;
+    transition: background .4s ease, color .4s ease;
+  }
+  .font-display{
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    font-style: italic;
+    letter-spacing: -0.01em;
+  }
+  .eyebrow{
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-style: normal;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+  .card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.1rem;
+  }
+  .btn-buy{
+    background: var(--accent);
+    color: var(--accent-ink);
+    transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    box-shadow: 0 10px 30px -12px var(--shadow);
+  }
+  .btn-buy:hover{ transform: translateY(-2px); opacity: 0.94; }
+  .btn-buy:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible{
+    outline: 2.5px solid var(--accent);
+    outline-offset: 3px;
+  }
+  details > summary{ list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker{ display: none; }
+  .chev{ transition: transform .25s ease; }
+  details[open] .chev{ transform: rotate(45deg); }
+  .float-slow{ animation: floaty 7s ease-in-out infinite; }
+  .pulse-ring{ animation: pulse 4.5s ease-in-out infinite; }
+  .fade-up{ opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+  .fade-up.in{ opacity: 1; transform: translateY(0); }
+  @keyframes floaty{ 0%,100%{ transform: translateY(0px) rotate(-1deg); } 50%{ transform: translateY(-10px) rotate(1deg); } }
+  @keyframes pulse{ 0%,100%{ opacity: .55; transform: scale(1); } 50%{ opacity: 1; transform: scale(1.035); } }
+  .wheel-seg{ cursor: pointer; transition: opacity .2s ease, transform .2s ease; transform-origin: 160px 160px; }
+  .wheel-seg:hover, .wheel-seg.active{ opacity: 1 !important; }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+  .no-motion *{ animation: none !important; }
+  .grain{
+    background-image: radial-gradient(var(--line) 0.6px, transparent 0.6px);
+    background-size: 14px 14px;
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Header -->
+<header class="sticky top-0 z-40 backdrop-blur" style="background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--line);">
+  <div class="max-w-6xl mx-auto flex items-center justify-between px-5 sm:px-8 py-4">
+    <div class="font-display text-xl sm:text-2xl" style="color: var(--ink);">Soft Life Reset</div>
+    <div class="flex items-center gap-3">
+      <button id="theme-toggle" aria-label="Toggle dark and light mode" class="w-10 h-10 rounded-full grid place-items-center card">
+        <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+        <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" class="hidden"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+      <a href="https://paragonx.gumroad.com/l/hmicmd" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex btn-buy rounded-full px-5 py-2.5 text-sm font-medium">
+        Get the planner
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-20 pb-16 grid lg:grid-cols-2 gap-12 items-center">
+  <div class="fade-up">
+    <p class="eyebrow mb-4">A 30&#8209;day guided reset</p>
+    <h1 class="font-display text-[2.6rem] sm:text-6xl leading-[1.05] mb-6" style="color: var(--ink);">
+      A calmer life starts<br/>with small resets.
+    </h1>
+    <p class="text-base sm:text-lg max-w-md mb-8" style="color: var(--ink-soft);">
+      Feeling overwhelmed, scattered, or stuck in routines that no longer fit? Soft Life Reset is a guided digital + printable planner that helps you slow down, reset what's out of balance, and build routines you actually want to keep &mdash; one gentle day at a time.
+    </p>
+    <div class="flex flex-wrap items-center gap-4 mb-6">
+      <a href="https://paragonx.gumroad.com/l/hmicmd" target="_blank" rel="noopener noreferrer" class="btn-buy rounded-full px-7 py-3.5 text-base font-medium">
+        Start your reset &mdash; <span data-gumroad-field="price">$14.99</span>
+      </a>
+      <a href="#inside" class="text-sm font-medium underline underline-offset-4" style="color: var(--ink-soft);">See what's inside</a>
+    </div>
+    <div class="flex items-center gap-2 text-sm" style="color: var(--ink-soft);">
+      <span class="inline-flex" style="color: var(--gold);" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <span data-gumroad-field="rating">New</span>
+      <span aria-hidden="true">&middot;</span>
+      <span data-gumroad-field="review-count">Be the first to review</span>
+    </div>
+  </div>
+
+  <!-- Signature element: interactive life wheel -->
+  <div class="relative flex justify-center lg:justify-end fade-up">
+    <div class="relative w-[300px] h-[300px] sm:w-[360px] sm:h-[360px]">
+      <div class="absolute inset-0 rounded-full pulse-ring" style="background: radial-gradient(circle, var(--accent-soft), transparent 68%);"></div>
+      <svg viewBox="0 0 320 320" class="relative w-full h-full" role="img" aria-label="Interactive life wheel: hover or tap each slice to see a life area this planner helps you reset">
+        <g id="wheel" transform="translate(0,0)"></g>
+        <circle cx="160" cy="160" r="46" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+        <text id="wheel-label" x="160" y="156" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">Life</text>
+        <text id="wheel-sub" x="160" y="172" text-anchor="middle" font-size="9" fill="var(--ink-soft)">wheel</text>
+      </svg>
+    </div>
+    <p class="absolute -bottom-2 lg:bottom-2 left-1/2 -translate-x-1/2 lg:translate-x-0 lg:left-auto lg:right-0 text-xs text-center lg:text-right max-w-[200px]" style="color: var(--ink-soft);">
+      One of the reset exercises inside &mdash; tap a slice
+    </p>
+  </div>
+</section>
+
+<!-- Cover mockup -->
+<section class="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-16">
+  <div class="card p-6 sm:p-10 grid md:grid-cols-2 gap-10 items-center">
+    <div class="order-2 md:order-1">
+      <p class="eyebrow mb-3">Inside the pages</p>
+      <h2 class="font-display text-3xl sm:text-4xl mb-4" style="color: var(--ink);">Built to be lived in, not just looked at.</h2>
+      <p class="mb-4" style="color: var(--ink-soft);">
+        Move through it in order, or open to whatever page fits your week. Use it digitally in an app like GoodNotes or Notability, or print the pages you want to write on by hand.
+      </p>
+      <ul class="space-y-2 text-sm" style="color: var(--ink-soft);">
+        <li class="flex gap-2"><span aria-hidden="true">&#10022;</span> Digital + printable PDF</li>
+        <li class="flex gap-2"><span aria-hidden="true">&#10022;</span> Works with GoodNotes, Notability, or print</li>
+        <li class="flex gap-2"><span aria-hidden="true">&#10022;</span> No pressure to complete every page</li>
+      </ul>
+    </div>
+    <div class="order-1 md:order-2 flex justify-center">
+      <div class="float-slow" style="filter: drop-shadow(0 24px 40px var(--shadow));">
+        <img
+          src="https://public-files.gumroad.com/mxgoncxirm4jov8aasgoj7p1d67u"
+          alt="Soft Life Reset 30-Day Guided Planner cover"
+          class="w-56 sm:w-72 rounded-xl border"
+          style="border-color: var(--line); background: var(--surface-2);"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What's inside -->
+<section id="inside" class="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-16">
+  <div class="text-center mb-10 fade-up">
+    <p class="eyebrow mb-3">What's inside</p>
+    <h2 class="font-display text-3xl sm:text-4xl" style="color: var(--ink);">Nine ways to reset, one page at a time.</h2>
+  </div>
+  <div class="grid sm:grid-cols-2 gap-4" id="inside-grid"></div>
+</section>
+
+<!-- Who it's for -->
+<section class="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-16">
+  <div class="card p-6 sm:p-12 grid md:grid-cols-2 gap-10">
+    <div class="fade-up">
+      <p class="eyebrow mb-3">Who this is for</p>
+      <h2 class="font-display text-3xl sm:text-4xl mb-2" style="color: var(--ink);">This planner is for you if you want to&hellip;</h2>
+    </div>
+    <ul class="grid sm:grid-cols-1 gap-3 text-sm sm:text-base fade-up" style="color: var(--ink-soft);">
+      <li class="flex gap-3"><span style="color: var(--accent);">&#10003;</span> Feel less overwhelmed</li>
+      <li class="flex gap-3"><span style="color: var(--accent);">&#10003;</span> Create calmer daily routines</li>
+      <li class="flex gap-3"><span style="color: var(--accent);">&#10003;</span> Build habits without demanding perfection</li>
+      <li class="flex gap-3"><span style="color: var(--accent);">&#10003;</span> Make space for rest and self-care</li>
+      <li class="flex gap-3"><span style="color: var(--accent);">&#10003;</span> Reduce digital and physical clutter</li>
+      <li class="flex gap-3"><span style="color: var(--accent);">&#10003;</span> Get more organized with your money</li>
+      <li class="flex gap-3"><span style="color: var(--accent);">&#10003;</span> Reconnect with yourself</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Quote -->
+<section class="max-w-3xl mx-auto px-5 sm:px-8 py-14 sm:py-20 text-center fade-up">
+  <p class="font-display text-2xl sm:text-3xl leading-relaxed" style="color: var(--ink);">
+    "You don't have to complete every page. You don't have to be perfect. The goal is not to fix yourself &mdash; it's to build a life that fits you a little better."
+  </p>
+</section>
+
+<!-- FAQ -->
+<section class="max-w-3xl mx-auto px-5 sm:px-8 py-10 sm:py-16">
+  <h2 class="font-display text-3xl sm:text-4xl mb-6 text-center" style="color: var(--ink);">A few questions</h2>
+  <div class="space-y-3" id="faq"></div>
+</section>
+
+<!-- Buy -->
+<section id="buy" class="max-w-3xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+  <div class="card p-8 sm:p-12 text-center">
+    <p class="eyebrow mb-3">Start today</p>
+    <h2 class="font-display text-3xl sm:text-4xl mb-3" style="color: var(--ink);">Your softer, calmer reset starts here.</h2>
+    <p class="mb-8" style="color: var(--ink-soft);">Give yourself 30 days to pause, reflect, simplify, and rebuild the routines that support the life you want.</p>
+    <div class="text-4xl font-display mb-6" style="color: var(--ink);" data-gumroad-field="price">$14.99</div>
+    <a href="https://paragonx.gumroad.com/l/hmicmd" target="_blank" rel="noopener noreferrer" class="btn-buy inline-flex rounded-full px-9 py-4 text-base font-medium">
+      I want this
+    </a>
+    <p class="text-xs mt-5" style="color: var(--ink-soft);">Instant digital download &middot; PDF, digital + printable</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="max-w-6xl mx-auto px-5 sm:px-8 py-10 text-xs leading-relaxed" style="color: var(--ink-soft); border-top: 1px solid var(--line);">
+  <p class="max-w-2xl mx-auto text-center">
+    For personal organization and reflection. Financial pages are not professional financial advice, and the mental-health check-in is not a substitute for professional mental-health care.
+  </p>
+</footer>
+
+<!-- Mobile sticky buy bar -->
+<div class="fixed bottom-0 inset-x-0 sm:hidden z-40 p-3" style="background: color-mix(in srgb, var(--bg) 92%, transparent); border-top: 1px solid var(--line); backdrop-filter: blur(6px);">
+  <a href="https://paragonx.gumroad.com/l/hmicmd" target="_blank" rel="noopener noreferrer" class="btn-buy w-full flex items-center justify-center rounded-full px-5 py-3 text-sm font-medium">
+    Get the planner &mdash; <span data-gumroad-field="price" class="ml-1">$14.99</span>
+  </a>
+</div>
+<div class="h-20 sm:hidden" aria-hidden="true"></div>
+
+<script>
+(function(){
+  // Theme: respect saved/system preference
+  var root = document.documentElement;
+  var sun = document.getElementById('icon-sun');
+  var moon = document.getElementById('icon-moon');
+  function applyTheme(t){
+    if(t === 'dark'){ root.setAttribute('data-theme','dark'); sun.classList.add('hidden'); moon.classList.remove('hidden'); }
+    else { root.setAttribute('data-theme','light'); moon.classList.add('hidden'); sun.classList.remove('hidden'); }
+  }
+  var stored = null;
+  try { stored = localStorage.getItem('slr-theme'); } catch(e) {}
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(stored || (prefersDark ? 'dark' : 'light'));
+  document.getElementById('theme-toggle').addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('slr-theme', next); } catch(e) {}
+  });
+
+  // Reduced motion
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ document.body.classList.add('no-motion'); }
+
+  // Fade-up on scroll
+  var items = document.querySelectorAll('.fade-up');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.15 });
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // Life wheel: build segments
+  var segments = [
+    { label: 'Habits', note: '30-day tracker + weekly check-ins', color: '#8C6F8A' },
+    { label: 'Self-Care', note: 'A menu of resets for low-energy days', color: '#AE9A5C' },
+    { label: 'Money', note: 'Budget, savings + no-spend tracker', color: '#6E8C7A' },
+    { label: 'Mind', note: 'Digital + mental declutter prompts', color: '#8C6F8A' },
+    { label: 'Routines', note: 'Morning + evening reflection pages', color: '#AE9A5C' },
+    { label: 'Growth', note: 'Deep journaling on identity + direction', color: '#6E8C7A' }
+  ];
+  var wheel = document.getElementById('wheel');
+  var wheelLabel = document.getElementById('wheel-label');
+  var wheelSub = document.getElementById('wheel-sub');
+  var cx = 160, cy = 160, rOuter = 150, rInner = 50;
+  var n = segments.length;
+  function polar(cx, cy, r, angle){
+    return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+  }
+  segments.forEach(function(seg, i){
+    var a0 = (Math.PI * 2 * i / n) - Math.PI/2;
+    var a1 = (Math.PI * 2 * (i+1) / n) - Math.PI/2;
+    var p0 = polar(cx, cy, rOuter, a0);
+    var p1 = polar(cx, cy, rOuter, a1);
+    var p2 = polar(cx, cy, rInner, a1);
+    var p3 = polar(cx, cy, rInner, a0);
+    var large = (a1 - a0) > Math.PI ? 1 : 0;
+    var d = [
+      'M', p0[0], p0[1],
+      'A', rOuter, rOuter, 0, large, 1, p1[0], p1[1],
+      'L', p2[0], p2[1],
+      'A', rInner, rInner, 0, large, 0, p3[0], p3[1],
+      'Z'
+    ].join(' ');
+    var path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d', d);
+    path.setAttribute('fill', seg.color);
+    path.setAttribute('opacity', '0.72');
+    path.setAttribute('class', 'wheel-seg');
+    path.setAttribute('tabindex', '0');
+    path.setAttribute('role', 'button');
+    path.setAttribute('aria-label', seg.label + ': ' + seg.note);
+    function activate(){
+      document.querySelectorAll('.wheel-seg').forEach(function(s){ s.classList.remove('active'); });
+      path.classList.add('active');
+      wheelLabel.textContent = seg.label;
+      wheelSub.textContent = seg.note.length > 26 ? seg.note.slice(0,24) + '…' : seg.note;
+    }
+    path.addEventListener('mouseenter', activate);
+    path.addEventListener('focus', activate);
+    path.addEventListener('click', activate);
+    wheel.appendChild(path);
+  });
+
+  // Inside grid (accordion cards)
+  var categories = [
+    { title: '30 Days of Guided Planning', items: ['Daily priorities', 'Morning routine planning', 'Habit + water + movement tracking', 'Mood and energy check-ins', 'Gratitude and daily accomplishments', 'Evening reflection'] },
+    { title: 'Life Reset', items: ['Life audit and current habits assessment', 'Life wheel and personal values', 'Energy audit and mental declutter', 'Digital and physical space reset', 'Relationship and financial reflection', 'Reset commitments and vision board'] },
+    { title: 'Habit Building', items: ['30-day + weekly habit trackers', 'Monthly overview', 'Habit-building and replacement worksheets', 'Habit reflection'] },
+    { title: 'Productivity', items: ['Priority matrix', 'Weekly planning', 'Daily planning and time-blocking', 'Focus session tracker', 'Project planner and goal cascade'] },
+    { title: 'Self-Care', items: ['Self-care menu', 'Mental health check-in', 'Energy and sleep tracker', 'Screen-time reflection', 'Personal boundaries worksheet', 'Rest-day planner'] },
+    { title: 'Finances', items: ['Monthly budget', 'Income and expense tracker', 'Savings goal tracker', '30-day no-spend tracker', 'Subscription tracker and financial goals'] },
+    { title: 'Journaling', items: ['Deeper prompts on identity, confidence and relationships', 'Future self, fear and goals', 'Boundaries, self-worth and creativity', 'Gratitude and life direction'] },
+    { title: 'Mini Challenges + Bonus', items: ['7-day declutter, morning routine, digital detox + self-care challenges', '30-day habit challenge and reading challenge', 'End-of-reset reflection and 90-day planning', 'Printable affirmation cards and 30 journal prompts'] }
+  ];
+  var grid = document.getElementById('inside-grid');
+  categories.forEach(function(cat){
+    var det = document.createElement('details');
+    det.className = 'card p-5 sm:p-6';
+    var itemsHtml = cat.items.map(function(it){ return '<li class="flex gap-2"><span aria-hidden="true" style="color:var(--accent);">&#8226;</span><span>' + it + '</span></li>'; }).join('');
+    det.innerHTML =
+      '<summary class="flex items-center justify-between gap-4">' +
+        '<span class="font-medium" style="color: var(--ink);">' + cat.title + '</span>' +
+        '<span class="chev text-lg" style="color: var(--accent);" aria-hidden="true">+</span>' +
+      '</summary>' +
+      '<ul class="mt-4 space-y-2 text-sm" style="color: var(--ink-soft);">' + itemsHtml + '</ul>';
+    grid.appendChild(det);
+  });
+
+  // FAQ
+  var faqs = [
+    { q: 'Is this a physical planner or a PDF?', a: 'It\'s a digital PDF you can use in an app like GoodNotes or Notability, or print the pages you want to write on by hand.' },
+    { q: 'Do I need to complete it in order?', a: 'No. You can move through the planner in sequence or jump to whatever page fits your week right now.' },
+    { q: 'Is the mental-health check-in a substitute for therapy?', a: 'No. It\'s a personal reflection tool, not a replacement for professional mental-health care.' },
+    { q: 'When do I get access?', a: 'Your PDF is delivered instantly after checkout.' }
+  ];
+  var faqEl = document.getElementById('faq');
+  faqs.forEach(function(f){
+    var det = document.createElement('details');
+    det.className = 'card p-5';
+    det.innerHTML =
+      '<summary class="flex items-center justify-between gap-4">' +
+        '<span class="font-medium" style="color: var(--ink);">' + f.q + '</span>' +
+        '<span class="chev text-lg" style="color: var(--accent);" aria-hidden="true">+</span>' +
+      '</summary>' +
+      '<p class="mt-3 text-sm" style="color: var(--ink-soft);">' + f.a + '</p>';
+    faqEl.appendChild(det);
+  });
+})();
+</script>
+</body>
+</html>
